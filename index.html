@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Розклад платежів</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            padding: 20px;
+        }
+        .main-box {
+            background: white;
+            width: 320px;
+            margin: 0 auto; 
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+        input {
+            width: 90%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #999;
+        }
+        .checkbox-wrapper {
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        input[type="checkbox"] {
+            width: auto;
+            margin-right: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: darkgreen;
+        }
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 18px;
+            color: rgb(255, 0, 0);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-box">
+    <h2 style="text-align: center;">Розклад платежів</h2>
+    
+    <label>Поточна сума на рахунку:</label><br>
+    <input type="number" id="money" value="655"><br>
+
+    <label>Поточна дата:</label><br>
+    <input type="date" id="today"><br>
+
+    <label>Місячний тариф:</label><br>
+    <input type="number" id="tariff" value="300"><br>
+
+    <label>Дата списання:</label><br>
+    
+    <div class="checkbox-wrapper">
+        <input type="checkbox" id="lastDayCheck" checked onchange="toggleDateInput()">
+        <label for="lastDayCheck">Завжди в останній день місяця</label>
+    </div>
+
+    <input type="date" id="billDate" disabled><br>
+
+    <button onclick="count()">Порахувати</button>
+
+    <div id="result"></div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
